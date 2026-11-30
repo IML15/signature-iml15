@@ -4,7 +4,7 @@ import sys
 from . import firma as _firma
 
 __all__ = ["mostrar_firma"]
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 
 def mostrar_firma(version="v1.0", animar=True):

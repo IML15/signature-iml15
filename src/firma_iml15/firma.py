@@ -236,7 +236,7 @@ def _rejilla(t, version):
     for i, celdas in enumerate(_logo(t)):
         derecha[inicio + i] = celdas
     textos = [("~ code from the event horizon ~", (235, 150, 30)),
-              (f"github.com/IML15  ·  {version}", GRIS)]
+              (f"github.com/IML15  |  {version}", GRIS)]
     for j, (txt, col) in enumerate(textos):
         derecha[inicio + len(LOGO) + 1 + j] = [None] + [(ch, col) if ch != " " else None for ch in txt]
     return [[None] + izq + [None, None] + der for izq, der in zip(izquierda, derecha)]
@@ -267,23 +267,46 @@ def _pintar(rejilla, escritos=None):
 def _escribir_lineal(rejilla, duracion=2.0):
     """Efecto máquina de escribir sin mover el cursor: funciona en cualquier consola."""
     total = sum(c is not None for fila in rejilla for c in fila)
-    pausa = duracion / max(total, 1)
+    inicio, escritos = time.perf_counter(), 0
     for fila in rejilla:
         ultimo = max((i for i, c in enumerate(fila) if c is not None), default=-1)
         for celda in fila[:ultimo + 1]:
             if celda is None:
                 sys.stdout.write(" ")
-            else:
-                sys.stdout.write(_c(*celda))
+                continue
+            sys.stdout.write(_c(*celda))
+            escritos += 1
+            # se espera solo cuando vamos adelantados respecto al reloj
+            objetivo = inicio + duracion * escritos / max(total, 1)
+            espera = objetivo - time.perf_counter()
+            if espera > 0.02:
                 sys.stdout.flush()
-                time.sleep(pausa)
+                time.sleep(espera)
         sys.stdout.write("\n")
         sys.stdout.flush()
 
 
+def _preparar_consola():
+    """Activa colores ANSI en Windows y evita errores de codificación."""
+    try:
+        sys.stdout.reconfigure(errors="replace")
+    except Exception:
+        pass
+    if os.name != "nt":
+        return
+    try:
+        import ctypes
+        kernel32 = ctypes.windll.kernel32
+        handle = kernel32.GetStdHandle(-11)          # STD_OUTPUT_HANDLE
+        modo = ctypes.c_uint32()
+        if kernel32.GetConsoleMode(handle, ctypes.byref(modo)):
+            kernel32.SetConsoleMode(handle, modo.value | 0x0004)  # VIRTUAL_TERMINAL_PROCESSING
+    except Exception:
+        os.system("")                                # alternativa clásica
+
+
 def mostrar_firma(version="v1.0", animar=True):
-    if os.name == "nt":
-        os.system("")  # activa colores ANSI en Windows
+    _preparar_consola()
 
     if not animar:
         print("\n".join(_pintar(_rejilla(0.3, version))))

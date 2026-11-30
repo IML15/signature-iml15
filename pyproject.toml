@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "signature-iml15"
-version = "1.0.1"
+version = "1.0.2"
 description = "Firma animada de IML15 (agujero negro ASCII) para la terminal"
 readme = "README.md"
 requires-python = ">=3.8"
