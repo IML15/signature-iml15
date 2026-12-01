@@ -2,55 +2,76 @@
 
 Firma animada de **IML15** para la terminal: un agujero negro en ASCII que se escribe y se anima al ejecutar tus programas.
 
-> Se instala como `signature-iml15` y se importa como `firma_iml15` (o `signature_iml15`, las dos valen).
+## Instalación rápida
 
-## Instalación
+### Windows — copia y pega esta línea en PowerShell
 
-**Windows** (CMD o PowerShell):
-
-```bat
-py -m pip install https://github.com/IML15/signature-iml15/archive/refs/heads/main.zip
+```powershell
+irm https://raw.githubusercontent.com/IML15/signature-iml15/main/instalar.ps1 | iex
 ```
 
-**macOS / Linux**:
+El instalador elige solo el Python correcto (el del `.venv` si lo tienes activado), instala la firma,
+comprueba que funciona y te la enseña. Si algo falla, te dice exactamente qué hacer.
+
+### macOS / Linux
 
 ```bash
 python3 -m pip install https://github.com/IML15/signature-iml15/archive/refs/heads/main.zip
 ```
 
-No hace falta tener `git` instalado. Usar `py -m pip` / `python3 -m pip` en lugar de `pip` a secas
-garantiza que se instala en el mismo Python con el que luego ejecutas tus programas.
+## Uso
 
-Dentro de un entorno virtual (`.venv`, PyCharm, VS Code…) actívalo primero e instala con `python -m pip install ...`.
+```python
+from firma_iml15 import mostrar_firma
 
-En un `requirements.txt`:
+mostrar_firma(version="v1.0")
+```
+
+Para verla desde la terminal:
+
+```bash
+python -m firma_iml15        # en Windows sin .venv: py -m firma_iml15
+```
+
+---
+
+## Instalación manual (opcional)
+
+Si prefieres no usar el instalador, con el `.venv` activado:
+
+```powershell
+python -m pip install https://github.com/IML15/signature-iml15/archive/refs/heads/main.zip
+```
+
+Sin entorno virtual en Windows, cambia `python` por `py`.
+
+### En un `requirements.txt`
+
+> ⚠️ Esta línea va **dentro del archivo** `requirements.txt`, **no** se escribe en la terminal.
 
 ```text
 signature-iml15 @ https://github.com/IML15/signature-iml15/archive/refs/heads/main.zip
 ```
 
-## Uso
+Después: `python -m pip install -r requirements.txt`
 
-```python
-from firma_iml15 import mostrar_firma      # o: from signature_iml15 import mostrar_firma
+## Nombres
 
-mostrar_firma(version="v1.0")
-```
-
-Desde la terminal:
-
-```bash
-python -m firma_iml15        # funciona siempre (en Windows: py -m firma_iml15)
-firma-iml15                  # o signature-iml15
-```
+| Para… | Nombre |
+|---|---|
+| `pip` (instalar, desinstalar, `pip show`) | `signature-iml15` |
+| `import` en Python | `firma_iml15` o `signature_iml15` |
+| Comando en la terminal | `firma-iml15` o `signature-iml15` |
 
 ## Problemas frecuentes
 
 | Mensaje | Solución |
 |---|---|
-| `No module named 'firma_iml15'` | Se instaló en otro Python. Instala con `py -m pip install ...` (Windows) o `python -m pip install ...` desde el entorno que usas. |
-| `'firma-iml15' no se reconoce como un comando` (Windows) | La carpeta `Scripts` de Python no está en el PATH. Usa `py -m firma_iml15`, o reinstala Python marcando *Add python.exe to PATH*. |
-| `WARNING: Package(s) not found: firma-iml15` | Para `pip` el nombre es `signature-iml15`: `pip show signature-iml15`. |
+| `Token no reconocido` / `ParserError` en PowerShell | Has pegado la línea del `requirements.txt` en la terminal. Usa el instalador de arriba. |
+| `No module named 'firma_iml15'` | Se instaló en otro Python. Vuelve a ejecutar el instalador con el `.venv` activado. |
+| `'firma-iml15' no se reconoce como un comando` | La carpeta `Scripts` de Python no está en el PATH. Usa `python -m firma_iml15`. |
+| Se abre la Microsoft Store al escribir `python` | Instala Python desde [python.org](https://www.python.org/downloads/) marcando *Add python.exe to PATH*. |
+| `no se puede cargar ... Activate.ps1 ... ejecución de scripts está deshabilitada` | Ejecuta una vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` y vuelve a activar el `.venv`. |
 | Se ve sin colores o con símbolos raros | Usa Windows Terminal, la terminal de VS Code o la de PyCharm. |
 | En la consola "Run" de PyCharm no se anima | Activa *Run → Edit Configurations → Modify options → Emulate terminal in output console*. |
 
@@ -58,14 +79,14 @@ Si el programa se lanza sin consola (por ejemplo con `pythonw`), la firma simple
 
 ## Actualizar
 
-```bash
-py -m pip install --upgrade --force-reinstall https://github.com/IML15/signature-iml15/archive/refs/heads/main.zip
-```
+Windows: vuelve a ejecutar el instalador. macOS / Linux:
 
-(En macOS/Linux, `python3 -m pip ...`.)
+```bash
+python3 -m pip install --upgrade --force-reinstall https://github.com/IML15/signature-iml15/archive/refs/heads/main.zip
+```
 
 ## Desinstalar
 
 ```bash
-py -m pip uninstall signature-iml15
+python -m pip uninstall signature-iml15      # en Windows sin .venv: py -m pip uninstall signature-iml15
 ```
